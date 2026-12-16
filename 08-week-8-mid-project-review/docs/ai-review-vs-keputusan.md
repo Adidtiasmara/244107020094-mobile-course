@@ -34,7 +34,7 @@ Ditujukan pada diff PR validasi judul (`89b92e6`) plus file fitur `notes` yang t
 - [x] ≥ 1 temuan ditolak dengan alasan tertulis: #4 dan #5
 - [x] Keputusan per file tercatat: `add_note.dart`, `notes_providers.dart`, `notes_page.dart`, `add_note_test.dart`, `fakes.dart`
 - [x] Semua keputusan bisa dijelaskan tanpa membuka kembali jawaban AI
-- [x] `flutter analyze` 0 issue, `dart format` bersih, `flutter test` 15/15 setelah perbaikan (bukti: `screenshots/terminal-analyze-format-test.txt`)
+- [x] `flutter analyze` 0 issue, `dart format` bersih, `flutter test` 15/15 setelah perbaikan (bukti: `screenshots/flutter-test.jpeg`)
 
 ## Catatan
 
