@@ -30,37 +30,49 @@ Struktur proyek yang direview: `07-week-7-clean-architecture/` (refactor
 | Struktur feature-first (domain/data/presentation) | ✅ | `lib/features/{notes,posts,settings}`, `lib/core`, `lib/infra` |
 | Grep sterilitas #1 — presentation bebas Dio/SQLite/Prefs | ✅ nol hasil | `grep -rn -E "Dio\(|openDatabase|getDatabasesPath|FlutterSecureStorage|SharedPreferences\.getInstance|jsonDecode" lib/features/*/presentation` → 0 |
 | Grep sterilitas #2 — domain bebas import framework | ✅ nol hasil | `grep -rn -E "import 'package:flutter|import 'package:dio|import 'package:sqflite|import 'package:firebase" lib/features/*/domain lib/core` → 0 |
-| `flutter analyze` | ✅ 0 issue | `screenshots/terminal-analyze-format-test.txt` |
+| `flutter analyze` | ✅ 0 issue (lokal, Flutter 3.47.6) | `screenshots/flutter-test.jpeg` |
 | `dart format --set-exit-if-changed .` | ✅ bersih (36 file) | file yang sama |
 | `flutter test` | ✅ 15/15 (10 lama + 5 baru) | file yang sama |
 | Repo bisa di-build dari clone baru | ✅ sejak PR-1 | `pubspec.yaml` + `analysis_options.yaml` ter-commit (sebelumnya di-ignore `.gitignore`) |
-| README, cara jalan, screenshot | ✅ | README per minggu + folder `screenshots/` |
-| PR kecil (< 300 baris) + commit konvensional | ✅ | 3 PR Minggu 8, masing-masing satu tujuan |
+| README, cara jalan, screenshot | ⚠️ | README, cara jalan, dan screenshot error judul kosong, terminal, serta daftar PR tersedia; screenshot catatan tersimpan, detail PR, dan Checks hijau masih pending |
+| CI GitHub Actions | ✅ sejak PR #7 | Run pada PR #6 gagal di `flutter analyze` (8 issue `deprecated_member_use` karena runner memakai Flutter 3.50.3, `screenshots/pr.jpeg`). PR #7 mengunci CI ke Flutter 3.47.6 dan check-nya hijau |
+| Peer review sejawat | ❌ | Belum ada review GitHub yang tercatat; lihat bagian 3 |
+| PR kecil (< 300 baris) + commit konvensional | ✅ | PR #2 sampai #5, masing-masing satu tujuan |
 
-Yang dinilai di titik ini bukan jumlah fitur, tapi fondasi paruh kedua: dependency rule
-masih terjaga setelah ada perubahan, semua gate mesin hijau, dan alur kerja sudah lewat
-issue → branch → PR → review.
+Yang dinilai di titik ini bukan jumlah fitur, tetapi fondasi paruh kedua: dependency
+rule terjaga, gate mesin hijau, dan alur issue, branch, PR, serta review memiliki bukti.
 
-## 3. Checklist peer review (untuk reviewer)
+## 3. Status peer review
 
-Sebelum me-review, wajib checkout branch-nya, `flutter pub get`, `flutter test`, dan
-jalankan aplikasinya dulu. Review tanpa menjalankan tidak sah.
+Pemeriksaan GitHub pada 16 Desember 2026 menunjukkan PR #2 sampai #6 sudah
+merged, tetapi belum ada review sejawat yang tercatat pada PR tersebut. Karena itu
+checklist di bawah belum boleh ditandai selesai. Codelab mewajibkan reviewer
+checkout branch, menjalankan aplikasi dan test, lalu memberikan komentar yang dapat
+ditindaklanjuti sebelum merge.
 
 Minimal yang harus dihasilkan reviewer:
 
-- [ ] **2 temuan kebenaran** — cek: null safety (`note.id!` di `notes_page.dart`),
-      state AsyncValue, jalur error sync (`SyncNotes`), edge case judul spasi.
-- [ ] **1 temuan arsitektur** — cek: tidak ada import lintas layer, tidak ada
-      repository yang dibuat manual di widget, entity bebas mapping.
-- [ ] **1 temuan test** — cek: kasus sukses + gagal, apakah fake menutup perilaku nyata.
-- [ ] **1 saran keterbacaan** (opsional diterapkan).
-- [ ] Keputusan akhir: **Approve** atau **Request changes** dengan komentar
-      pola: observasi → dampak → usulan konkret.
+- [ ] **2 temuan kebenaran**: null safety (`note.id!` di `notes_page.dart`), state
+      `AsyncValue`, jalur error sync (`SyncNotes`), atau edge case judul spasi.
+- [ ] **1 temuan arsitektur**: tidak ada import lintas layer, repository tidak dibuat
+      manual di widget, dan entity tidak bocor ke UI.
+- [ ] **1 temuan test**: kasus sukses dan gagal tersedia, serta fake tidak menutupi
+      perilaku nyata.
+- [ ] **1 saran keterbacaan**: saran opsional yang tetap spesifik dan dapat diterapkan.
+- [ ] **Keputusan akhir**: `Approve` atau `Request changes`, dengan pola observasi,
+      dampak, dan usulan konkret.
+- [ ] **Bukti**: tautan komentar atau screenshot halaman review GitHub.
+
+Issue #1 juga masih terbuka di GitHub. PR #3 mencantumkan `Closes #1`, tetapi PR
+tersebut ditargetkan ke `develop`, bukan branch default `main`, sehingga penutupan
+issue perlu diverifikasi dan dilakukan dari GitHub.
 
 ## 4. Refactoring challenge Minggu 8
 
-- [x] Semua komentar *request changes* diterapkan sampai approve (lihat
-      `ai-review-vs-keputusan.md`: temuan #1–#3 diperbaiki, #4–#5 ditolak beralasan).
+- [ ] Semua komentar *request changes* dari peer reviewer diterapkan sampai approve.
+      Perbaikan dari review AI sudah diterapkan, tetapi belum menggantikan review
+      sejawat.
 - [x] Temuan gaya yang berulang dipindah ke otomatisasi: `dart format` + CI
-      (`.github/workflows/ci.yml`) di PR-3.
-- [x] Pekerjaan tetap dipecah PR kecil (3 PR, masing-masing < 300 baris berarti).
+      (`.github/workflows/ci.yml`).
+- [x] Pekerjaan dipecah menjadi PR kecil: PR #2 sampai #5 masing-masing memiliki
+      satu tujuan dan perubahan di bawah 300 baris menurut catatan PR.
