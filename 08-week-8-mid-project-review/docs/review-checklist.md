@@ -34,8 +34,8 @@ Struktur proyek yang direview: `07-week-7-clean-architecture/` (refactor
 | `dart format --set-exit-if-changed .` | ✅ bersih (36 file) | file yang sama |
 | `flutter test` | ✅ 15/15 (10 lama + 5 baru) | file yang sama |
 | Repo bisa di-build dari clone baru | ✅ sejak PR-1 | `pubspec.yaml` + `analysis_options.yaml` ter-commit (sebelumnya di-ignore `.gitignore`) |
-| README, cara jalan, screenshot | ⚠️ | README, cara jalan, dan screenshot error judul kosong, terminal, serta daftar PR tersedia; screenshot catatan tersimpan, detail PR, dan Checks hijau masih pending |
-| CI GitHub Actions | ✅ sejak PR #7 | Run pada PR #6 gagal di `flutter analyze` (8 issue `deprecated_member_use` karena runner memakai Flutter 3.50.3, `screenshots/pr.jpeg`). PR #7 mengunci CI ke Flutter 3.47.6 dan check-nya hijau |
+| README, cara jalan, screenshot | ⚠️ | README, cara jalan, dan screenshot error judul kosong, terminal, daftar PR, serta CI berhasil tersedia; screenshot catatan tersimpan dan detail PR masih pending |
+| CI GitHub Actions | ✅ sejak PR #7 | Run pada PR #6 gagal di `flutter analyze` (8 issue `deprecated_member_use` karena runner memakai Flutter 3.50.3, `screenshots/pr.jpeg`). PR #7 mengunci CI ke Flutter 3.47.6 dan check-nya hijau (`screenshots/ci-berhasil.png`) |
 | Peer review sejawat | ❌ | Belum ada review GitHub yang tercatat; lihat bagian 3 |
 | PR kecil (< 300 baris) + commit konvensional | ✅ | PR #2 sampai #5, masing-masing satu tujuan |
 

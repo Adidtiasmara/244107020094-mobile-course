@@ -131,8 +131,18 @@ format 36 file tanpa perubahan, `flutter analyze` 0 issue, dan 15 test lulus.
 Migrasi ke `package:material_ui` belum dilakukan dan tetap diperlukan sebelum CI
 memakai Flutter 3.50 atau lebih baru.
 
+### CI setelah perbaikan
+
+Riwayat commit di GitHub setelah PR #7, #8, dan #9 di-merge. Commit
+`docs(week8): tambah screenshot dan perbarui status CI` (PR #8) dan merge commit
+PR #8 (PR #9 ke `main`) sama-sama menampilkan check CI `✓ 1/1`.
+
+<p align="center">
+  <img src="screenshots/ci-berhasil.png" width="620" alt="Riwayat commit dengan check CI berhasil 1/1">
+</p>
+
 ## Daftar isi folder
 
 - `docs/review-checklist.md` — audit riwayat commit, asesmen kesiapan tengah semester, checklist peer review.
 - `docs/ai-review-vs-keputusan.md` — prompt, tabel temuan AI vs keputusan + bukti.
-- `screenshots/` — screenshot aplikasi, terminal, dan daftar PR, plus daftar bukti yang masih kurang.
+- `screenshots/` — screenshot aplikasi, terminal, daftar PR, dan CI berhasil, plus daftar bukti yang masih kurang.
