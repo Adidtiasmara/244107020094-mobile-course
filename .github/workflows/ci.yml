@@ -12,9 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Versi dikunci agar sama dengan Flutter lokal. Tanpa versi, runner memakai
+      # stable terbaru (3.50.x) yang menandai package:flutter/material.dart
+      # deprecated sehingga flutter analyze gagal.
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.47.6
           cache: true
 
       - name: Install dependencies
