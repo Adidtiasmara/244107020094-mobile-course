@@ -1,0 +1,12 @@
+$ flutter test test/search_filter_test.dart
+
+Expected: an object with length of <2>
+  Actual: []
+   Which: has length of <0>
+
+Failing test:
+SearchNotes mengabaikan huruf besar/kecil
+
+Akar masalah: implementasi awal memakai title.contains(query) tanpa
+menormalisasi huruf besar/kecil. Perbaikan menambahkan toLowerCase() pada
+query dan title.

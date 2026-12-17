@@ -1,0 +1,11 @@
+$ flutter test test/search_filter_test.dart
+
+Expected: an object with length of <3>
+  Actual: []
+   Which: has length of <0>
+
+Failing test:
+SearchNotes query spasi mengembalikan semua catatan
+
+Akar masalah: implementasi sebelum refactor memakai query.isEmpty tanpa
+trim(). Perbaikan memakai query.trim().toLowerCase() sebelum memeriksa query kosong.

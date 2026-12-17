@@ -6,9 +6,14 @@ on:
 jobs:
   analyze-and-test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project:
+          - 07-week-7-clean-architecture
+          - 09-week-9-ai-assisted-development
     defaults:
       run:
-        working-directory: 07-week-7-clean-architecture
+        working-directory: ${{ matrix.project }}
     steps:
       - uses: actions/checkout@v4
 
