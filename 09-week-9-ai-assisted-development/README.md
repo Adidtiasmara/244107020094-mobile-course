@@ -27,6 +27,7 @@ berisi artefak platform/build.
 - Aturan pencarian hidup di `SearchNotes` pada layer domain, bukan di widget.
 - State query memakai provider Riverpod auto-dispose agar filter lama tidak
   tertinggal ketika halaman daftar dibuka kembali.
+- Halaman detail memiliki tombol **Kembali** yang mengarah ke daftar catatan.
 
 ## Siklus AI yang dijalankan
 
@@ -118,7 +119,7 @@ Daftar nama file dan langkahnya ada di
 
 - `lib/` dan `test/` — salinan aplikasi Minggu 7 yang menjadi basis Minggu 9,
   ditambah fitur pencarian dan test-nya.
-- `docs/ai-log.md` — prompt, output awal, verifikasi, red test, dan keputusan.
+- `docs/ai-log.md` — prompt, output awal, verifikasi, red test, keputusan, dan refleksi modul.
 - `docs/ai-review-vs-keputusan.md` — tabel temuan AI, bukti, dan keputusan terima/tolak.
 - `docs/panduan-pr.md` — checklist PR Minggu 9.
 - `screenshots/` — bukti gate mesin, red test, dan panduan screenshot manual.

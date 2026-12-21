@@ -83,6 +83,7 @@ dan memastikan folder Minggu 7 tidak berubah. Setelah review selesai, merge deng
 - [x] Minimal satu bug dibuktikan dengan red test.
 - [x] Logika search direfactor ke use case domain.
 - [x] Satu temuan AI diterima dan dua ditolak dengan alasan teknis.
+- [x] Refleksi modul ditulis di `docs/ai-log.md`.
 - [x] Gate mesin lokal hijau.
 - [x] Aplikasi Minggu 7 tetap tidak berubah.
 - [ ] Tiga screenshot manual dari aplikasi yang berjalan.
