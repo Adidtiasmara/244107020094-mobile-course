@@ -20,6 +20,11 @@ class NoteDetailPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          tooltip: 'Kembali',
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => context.go(AppRoutes.home),
+        ),
         title: const Text('Detail Catatan'),
         actions: [
           if (note.value != null)

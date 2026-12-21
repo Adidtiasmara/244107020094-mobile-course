@@ -27,6 +27,7 @@ berisi artefak platform/build.
 - Aturan pencarian hidup di `SearchNotes` pada layer domain, bukan di widget.
 - State query memakai provider Riverpod auto-dispose agar filter lama tidak
   tertinggal ketika halaman daftar dibuka kembali.
+- Halaman detail memiliki tombol **Kembali** yang mengarah ke daftar catatan.
 
 ## Siklus AI yang dijalankan
 

@@ -121,7 +121,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Detail Catatan'), findsOneWidget);
 
-    router.go(AppRoutes.home);
+    await tester.tap(find.byTooltip('Kembali'));
     await tester.pumpAndSettle();
 
     expect(
