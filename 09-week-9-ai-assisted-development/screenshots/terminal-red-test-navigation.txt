@@ -1,0 +1,11 @@
+$ flutter test test/search_filter_test.dart
+
+Expected: exactly one matching candidate
+  Actual: Found 0 widgets with text "Belanja mingguan"
+
+Failing test:
+pencarian direset saat membuka ulang halaman daftar
+
+Akar masalah: noteQueryProvider menyimpan query lama ketika NotesPage dibuang,
+sementara TextEditingController pada halaman baru kembali kosong. Perbaikan:
+gunakan NotifierProvider.autoDispose untuk state query.
