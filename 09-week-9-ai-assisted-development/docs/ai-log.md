@@ -145,3 +145,35 @@ memiliki masalah terukur.
 | `lib/features/notes/presentation/pages/notes_page.dart` | Terima dan refactor: widget hanya menampilkan hasil serta mengelola controller. |
 | `test/search_filter_test.dart` | Terima: unit test untuk query cocok/tidak cocok/kosong/spasi dan widget test untuk empty state serta reset saat navigasi. |
 | `07-week-7-clean-architecture/` | Tidak disentuh. Fitur Minggu 9 berjalan dari salinan di folder Minggu 9. |
+
+## 8. Pemetaan konsep modul dan refleksi
+
+### Yang AI kuasai dan yang harus diverifikasi
+
+| Area | Penggunaan pada fitur ini | Sikap teknis |
+|---|---|---|
+| Kuat: boilerplate dan pola umum | Draft `TextField`, empty state, dan test dasar. | Dipakai sebagai titik awal, lalu dibaca dan diuji. |
+| Lemah: logika bisnis dan edge case | Output awal menganggap `contains` sudah cukup, tetapi gagal pada perbedaan huruf besar/kecil. State query juga perlu diuji saat navigasi. | Tidak menerima klaim AI tanpa red test dan test widget. |
+| Berbahaya: secret dan aturan keamanan | Tidak ada token, API key, password, atau kredensial yang diberikan ke AI. | Tidak meminta AI menulis atau memproses secret. |
+
+### Refleksi
+
+1. **Halusinasi atau kesalahan AI yang ditemukan:** output awal bukan memakai
+   method fiktif, tetapi memiliki logika yang yakin namun salah. `contains` yang
+   case-sensitive membuat query `belajar` tidak menemukan `Belajar Flutter`.
+   Kesalahan dibuktikan dengan test merah yang mengharapkan dua hasil tetapi
+   menerima list kosong.
+2. **Prompt yang paling membantu:** prompt 5 slot dengan konteks layer,
+   batasan tidak memanggil SQLite/Dio dari widget, dan output test. Batasan ini
+   membantu menilai bahwa filter harus dipindahkan ke use case domain, bukan
+   dibiarkan di `NotesPage`.
+3. **Refactor yang dilakukan:** fungsi filter awal di presentation dipindahkan
+   ke `SearchNotes` yang murni Dart. Query dipasang pada provider Riverpod dan
+   dibuat auto-dispose agar tidak membawa filter lama ke halaman daftar baru.
+4. **Keputusan tersulit:** menolak debounce dan pencarian `body`. Keduanya
+   terdengar masuk akal, tetapi belum ada bukti performa dan tidak sesuai scope
+   fitur yang diminta. Menambahkannya akan memperbesar state dan kontrak fitur
+   tanpa kebutuhan yang terukur.
+
+Refleksi ini ditulis berdasarkan hasil verifikasi kode dan test, bukan dengan
+menyalin jawaban AI.
