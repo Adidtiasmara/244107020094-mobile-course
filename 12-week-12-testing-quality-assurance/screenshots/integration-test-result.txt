@@ -1,0 +1,11 @@
+$ flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart -d 102752535Q010426
+
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+00:10 +2: All tests passed!
+All tests passed.
+
+Automated screenshots were written to:
+screenshots/automated/qa-initial.png
+screenshots/automated/qa-invalid-title.png
+screenshots/automated/qa-add-note.png
+screenshots/automated/qa-search-note.png
