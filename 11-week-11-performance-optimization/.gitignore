@@ -41,3 +41,8 @@ app.*.map.json
 
 # Large local DevTools export; keep profiling screenshots and summary text instead.
 docs/report-performance.json
+
+# Local platform and DevTools files; recreate them from the Flutter project.
+/android/
+/.metadata
+devtools_options.yaml
