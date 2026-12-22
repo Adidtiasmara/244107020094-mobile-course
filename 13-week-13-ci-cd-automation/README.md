@@ -9,13 +9,13 @@
 | Project yang dipipeline | `13-week-13-ci-cd-automation/` |
 | Versi aplikasi | `1.1.0+2` |
 | Workflow utama | `.github/workflows/flutter-ci.yml` |
-| Status | Workflow dan build artifact siap dijalankan di GitHub Actions |
+| Status | Workflow berhasil dan artifact tersedia |
 
 ## 1. Ruang lingkup
 
 Week 13 memakai salinan aplikasi Week 12 agar project sebelumnya tidak berubah.
-Project ini menambahkan pipeline GitHub Actions untuk menjalankan pemeriksaan kode,
-test, build Android, dan upload artifact.
+Pipeline GitHub Actions menjalankan pemeriksaan kode, test, build Android, dan upload
+artifact secara otomatis.
 
 Alur pipeline:
 
@@ -43,21 +43,16 @@ Workflow berada di:
 .github/workflows/flutter-ci.yml
 ```
 
-Workflow dijalankan ketika:
-
-- push ke branch `main` yang mengubah project Week 13;
-- pull request menuju `main` yang mengubah project Week 13;
-- workflow dijalankan manual melalui `workflow_dispatch`.
-
-Permission dibatasi dengan:
+Workflow dijalankan melalui push ke `main`, pull request menuju `main`, atau
+`workflow_dispatch`. Permission dibatasi:
 
 ```yaml
 permissions:
   contents: read
 ```
 
-Concurrency membatalkan run lama pada branch/ref yang sama agar runner dan artifact
-tidak terbuang untuk commit yang sudah tidak terbaru.
+Concurrency membatalkan run lama pada ref yang sama agar runner dan artifact tidak
+terbuang untuk commit yang sudah tidak terbaru.
 
 ## 3. Pemeriksaan pipeline
 
@@ -70,7 +65,7 @@ flutter analyze --fatal-infos
 flutter test --coverage
 ```
 
-Hasil lokal dari salinan Week 12:
+Hasil lokal:
 
 ```text
 flutter analyze
@@ -80,13 +75,12 @@ dart format
 Formatted 48 files (0 changed).
 
 flutter test
-00:12 +29: All tests passed!
+00:11 +29: All tests passed!
 ```
 
 ## 4. Build dan artifact
 
-Platform Android tidak disimpan di repository. Workflow membuat runner Android di
-CI dengan:
+Platform Android tidak disimpan di repository. Workflow membuat runner Android di CI:
 
 ```powershell
 flutter create . --platforms=android
@@ -107,58 +101,53 @@ android-builds
 └── app-release.aab
 ```
 
-Artifact disimpan selama 7 hari dan dapat diunduh dari halaman GitHub Actions run.
-APK digunakan untuk instalasi dan uji internal. AAB digunakan sebagai format
-distribusi Google Play.
+Artifact disimpan selama 7 hari. APK digunakan untuk instalasi internal dan AAB
+adalah format distribusi Google Play.
 
-## 5. Versioning
+## 5. Versioning dan keamanan
 
-Versi project Week 13:
+Versi project:
 
 ```yaml
 version: 1.1.0+2
 ```
 
-- `1.1.0` adalah versi fitur minor yang tetap kompatibel.
-- `2` adalah build number.
-- Build number perlu dinaikkan untuk setiap artifact yang akan diunggah ulang.
-- Tag release harus dibuat hanya pada commit yang sudah lulus pipeline.
+Build number dinaikkan untuk setiap artifact baru. API key, password, keystore, dan
+credential signing tidak disimpan di repository atau dicetak ke log. Signing produksi
+harus memakai GitHub Actions Secrets pada workflow release yang dibatasi.
 
-## 6. Secret dan keamanan
+## 6. Bukti workflow
 
-Workflow tidak menyimpan API key Gemini, password, keystore, atau credential signing.
-Secret tidak diperlukan untuk test dan build debug/release tanpa signing produksi.
+Workflow Week 13 berhasil dijalankan pada Pull Request #18 dan merge ke `main`.
+Semua step build berwarna hijau dan artifact `android-builds` tersedia.
 
-Untuk release bertanda tangan, keystore dan password harus dimasukkan sebagai GitHub
-Actions Secrets pada workflow release yang dibatasi. Secret tidak boleh digunakan
-pada pull request dari fork dan tidak boleh dicetak ke log.
+<table>
+  <tr>
+    <td align="center"><strong>Workflow berhasil</strong><br><br>
+      <img src="screenshots/actions-success.jpeg" width="360" alt="Daftar workflow GitHub Actions Week 13 berhasil"></td>
+    <td align="center"><strong>Semua step hijau</strong><br><br>
+      <img src="screenshots/actions-steps-green.jpeg" width="360" alt="Step CI CD Week 13 berwarna hijau"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Artifact APK</strong><br><br>
+      <img src="screenshots/actions-artifact.jpeg" width="360" alt="Artifact android-builds tersedia"></td>
+    <td align="center"><strong>Commit dan Pull Request</strong><br><br>
+      <img src="screenshots/actions-commit.jpeg" width="360" alt="Pull Request Week 13 dan commit pemicu workflow"></td>
+  </tr>
+</table>
 
-Nilai konfigurasi publik boleh memakai `--dart-define`, tetapi API key tetap tidak
-boleh dimasukkan ke aplikasi client karena dapat diekstrak dari APK.
+Workflow menampilkan satu warning deprecation Node.js dari GitHub Actions, tetapi job
+`test-and-build` tetap berhasil dan artifact dapat diunduh.
 
-## 7. Bukti workflow
+## 7. Refleksi
 
-Screenshot yang perlu diambil dari GitHub Actions:
-
-- workflow run berhasil pada tab Actions;
-- semua step format, analyze, test, dan build hijau;
-- artifact `android-builds` dapat diunduh;
-- commit atau PR yang memicu run terlihat pada halaman run.
-
-Simpan bukti di folder `screenshots/`. Jangan masukkan secret atau credential ke
-screenshot.
-
-## 8. Refleksi
-
-1. Pemeriksaan otomatis menemukan kegagalan lebih awal sebelum perubahan dapat
-   dianggap siap merge. Format, analyze, test, dan build dijalankan pada runner yang
-   bersih sehingga hasilnya tidak bergantung pada cache komputer lokal.
+1. Pemeriksaan otomatis menemukan kegagalan lebih awal sebelum perubahan dapat merge.
+   Format, analyze, test, dan build dijalankan pada runner bersih.
 2. Saat build gagal, informasi yang dibutuhkan adalah step yang gagal, commit SHA,
    versi Flutter/Dart, log Gradle, dan artifact/log dari run tersebut.
 3. Pemeriksaan manual masih diperlukan untuk review UI, instalasi APK, perilaku pada
    device nyata, release signing, permission, dan keputusan rilis produksi.
-4. Workflow pull request hanya memeriksa kualitas dan build. Signing produksi sengaja
-   dipisahkan agar material sensitif tidak masuk ke workflow biasa.
+4. Signing produksi dipisahkan agar material sensitif tidak masuk ke workflow biasa.
 
 ## Dokumentasi pendukung
 
