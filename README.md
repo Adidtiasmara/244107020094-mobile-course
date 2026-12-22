@@ -31,7 +31,7 @@ dan bahasa Dart.
 | 08 | Mid Project Review & Code Review | Menunggu peer review | [`08-...`](./08-week-8-mid-project-review/) |
 | 09 | AI-assisted Development / Vibe Coding | Dalam pengerjaan | [`09-...`](./09-week-9-ai-assisted-development/) |
 | 10 | AI Feature Integration | Dalam pengerjaan | [`10-...`](./10-week-10-ai-feature-integration/) |
-| 11 | Performance Optimization | Belum mulai | [`11-...`](./11-week-11-performance-optimization/) |
+| 11 | Performance Optimization | Dalam pengerjaan | [`11-...`](./11-week-11-performance-optimization/) |
 | 12 | Testing & Quality Assurance | Belum mulai | [`12-...`](./12-week-12-testing-quality-assurance/) |
 | 13 | CI/CD & Automation | Belum mulai | [`13-...`](./13-week-13-ci-cd-automation/) |
 | 14 | Deployment & Monitoring | Belum mulai | [`14-...`](./14-week-14-deployment-monitoring/) |
@@ -159,6 +159,15 @@ Detail: [`09-.../README.md`](./09-week-9-ai-assisted-development/README.md)
   lulus. APK debug juga berhasil dibangun.
 
 Detail: [`10-.../README.md`](./10-week-10-ai-feature-integration/README.md)
+
+### Minggu 11 — Optimasi Performa
+- Aplikasi Week 10 disalin ke folder Week 11 tanpa mengubah sumber Week 10.
+- Optimasi rebuild chat dengan Riverpod selector, `RepaintBoundary`, batas history
+  12 pesan, single-flight request posts, dan isolasi paint daftar catatan.
+- Verifikasi lokal: `flutter analyze` 0 issue, format 46 file bersih, dan 29 test
+  lulus.
+
+Detail: [`11-.../README.md`](./11-week-11-performance-optimization/README.md)
 
 ## Cara Menjalankan
 
