@@ -1,0 +1,8 @@
+$ flutter analyze
+No issues found! (ran in 9.3s)
+
+$ dart format --output=none --set-exit-if-changed .
+Formatted 46 files (0 changed) in 0.19 seconds.
+
+$ flutter test
+00:08 +29: All tests passed!
