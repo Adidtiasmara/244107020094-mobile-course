@@ -6,7 +6,7 @@ dan bahasa Dart.
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev/)
 [![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)](https://dart.dev/)
-[![Progress](https://img.shields.io/badge/progres-minggu%201--9%20dari%2016-informational)]()
+[![Progress](https://img.shields.io/badge/progres-minggu%201--12%20dari%2016-informational)]()
 
 ## Identitas
 
@@ -32,7 +32,7 @@ dan bahasa Dart.
 | 09 | AI-assisted Development / Vibe Coding | Dalam pengerjaan | [`09-...`](./09-week-9-ai-assisted-development/) |
 | 10 | AI Feature Integration | Dalam pengerjaan | [`10-...`](./10-week-10-ai-feature-integration/) |
 | 11 | Performance Optimization | Dalam pengerjaan | [`11-...`](./11-week-11-performance-optimization/) |
-| 12 | Testing & Quality Assurance | Belum mulai | [`12-...`](./12-week-12-testing-quality-assurance/) |
+| 12 | Testing & Quality Assurance | Dalam pengerjaan | [`12-...`](./12-week-12-testing-quality-assurance/) |
 | 13 | CI/CD & Automation | Belum mulai | [`13-...`](./13-week-13-ci-cd-automation/) |
 | 14 | Deployment & Monitoring | Belum mulai | [`14-...`](./14-week-14-deployment-monitoring/) |
 | 15 | Secure Mobile Development | Belum mulai | [`15-...`](./15-week-15-secure-mobile-development/) |
@@ -168,6 +168,15 @@ Detail: [`10-.../README.md`](./10-week-10-ai-feature-integration/README.md)
   lulus.
 
 Detail: [`11-.../README.md`](./11-week-11-performance-optimization/README.md)
+
+### Minggu 12 — Testing dan Quality Assurance
+- Aplikasi Week 11 disalin ke folder Week 12 tanpa mengubah project sumber.
+- Unit test, widget test, fake repository, integration test, dan coverage report
+  ditambahkan untuk alur tambah lalu cari catatan.
+- Verifikasi lokal: `flutter analyze` 0 issue, format 48 file bersih, 29 test
+  lulus, dan integration test berhasil menghasilkan screenshot otomatis.
+
+Detail: [`12-.../README.md`](./12-week-12-testing-quality-assurance/README.md)
 
 ## Cara Menjalankan
 
