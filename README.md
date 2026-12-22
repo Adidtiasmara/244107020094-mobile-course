@@ -30,7 +30,7 @@ dan bahasa Dart.
 | 07 | Clean Architecture | Selesai | [`07-...`](./07-week-7-clean-architecture/) |
 | 08 | Mid Project Review & Code Review | Menunggu peer review | [`08-...`](./08-week-8-mid-project-review/) |
 | 09 | AI-assisted Development / Vibe Coding | Dalam pengerjaan | [`09-...`](./09-week-9-ai-assisted-development/) |
-| 10 | AI Feature Integration | Belum mulai | [`10-...`](./10-week-10-ai-feature-integration/) |
+| 10 | AI Feature Integration | Dalam pengerjaan | [`10-...`](./10-week-10-ai-feature-integration/) |
 | 11 | Performance Optimization | Belum mulai | [`11-...`](./11-week-11-performance-optimization/) |
 | 12 | Testing & Quality Assurance | Belum mulai | [`12-...`](./12-week-12-testing-quality-assurance/) |
 | 13 | CI/CD & Automation | Belum mulai | [`13-...`](./13-week-13-ci-cd-automation/) |
@@ -150,6 +150,15 @@ Detail: [`08-.../README.md`](./08-week-8-mid-project-review/README.md)
   lulus.
 
 Detail: [`09-.../README.md`](./09-week-9-ai-assisted-development/README.md)
+
+### Minggu 10 — Integrasi Fitur AI
+- Aplikasi Week 9 disalin ke folder Week 10 tanpa mengubah sumber Week 9.
+- Fitur **Asisten Catatan** berbasis Gemini Chat dengan streaming response,
+  secure storage untuk API key, dan fallback saat layanan AI gagal.
+- Verifikasi lokal: `flutter analyze` 0 issue, format 45 file bersih, dan 27 test
+  lulus. APK debug juga berhasil dibangun.
+
+Detail: [`10-.../README.md`](./10-week-10-ai-feature-integration/README.md)
 
 ## Cara Menjalankan
 

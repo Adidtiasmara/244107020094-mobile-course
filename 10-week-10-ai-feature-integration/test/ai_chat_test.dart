@@ -1,0 +1,108 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:week7_clean_notes/core/failures.dart';
+import 'package:week7_clean_notes/features/ai_chat/domain/entities/chat_message.dart';
+import 'package:week7_clean_notes/features/ai_chat/domain/repositories/ai_chat_repository.dart';
+import 'package:week7_clean_notes/features/ai_chat/domain/usecases/send_chat_message.dart';
+import 'package:week7_clean_notes/features/ai_chat/presentation/pages/ai_chat_page.dart';
+import 'package:week7_clean_notes/features/ai_chat/presentation/providers/ai_chat_providers.dart';
+
+class FakeAiChatRepository implements AiChatRepository {
+  FakeAiChatRepository({this.fail = false});
+
+  final bool fail;
+  final List<List<ChatMessage>> histories = [];
+  String? savedKey;
+
+  @override
+  Stream<String> streamAnswer({required List<ChatMessage> history}) async* {
+    histories.add(history);
+    if (fail) throw const NetworkFailure('AI sedang offline');
+    yield 'Halo';
+    yield ' dari AI';
+  }
+
+  @override
+  Future<void> saveApiKey(String key) async {
+    savedKey = key;
+  }
+}
+
+void main() {
+  test('SendChatMessage meneruskan streaming jawaban dan history', () async {
+    final repository = FakeAiChatRepository();
+    final useCase = SendChatMessage(repository);
+
+    await expectLater(
+      useCase.call(history: [const ChatMessage.user('Halo')]),
+      emitsInOrder(['Halo', ' dari AI']),
+    );
+    expect(repository.histories.single.single.text, 'Halo');
+  });
+
+  test('SendChatMessage menolak pertanyaan kosong', () async {
+    final useCase = SendChatMessage(FakeAiChatRepository());
+
+    await expectLater(
+      useCase.call(history: [const ChatMessage.user('   ')]),
+      emitsError(isA<ValidationFailure>()),
+    );
+  });
+
+  testWidgets('chat menampilkan jawaban streaming dari repository', (
+    tester,
+  ) async {
+    final repository = FakeAiChatRepository();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [aiChatRepositoryProvider.overrideWithValue(repository)],
+        child: const MaterialApp(home: AiChatPage()),
+      ),
+    );
+
+    await tester.enterText(find.byType(TextField), 'Halo');
+    await tester.tap(find.byTooltip('Kirim'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Halo dari AI'), findsOneWidget);
+  });
+
+  testWidgets('dialog API key menyimpan input tanpa error lifecycle', (
+    tester,
+  ) async {
+    final repository = FakeAiChatRepository();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [aiChatRepositoryProvider.overrideWithValue(repository)],
+        child: const MaterialApp(home: AiChatPage()),
+      ),
+    );
+
+    await tester.tap(find.byTooltip('Atur API key'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'KEY_PLACEHOLDER');
+    await tester.tap(find.text('Simpan'));
+    await tester.pumpAndSettle();
+
+    expect(repository.savedKey, 'KEY_PLACEHOLDER');
+  });
+
+  test('chat memakai fallback ketika layanan AI gagal', () async {
+    final container = ProviderContainer(
+      overrides: [
+        aiChatRepositoryProvider.overrideWithValue(
+          FakeAiChatRepository(fail: true),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container.read(aiChatProvider.notifier).send('Halo');
+    final state = container.read(aiChatProvider);
+
+    expect(state.usedFallback, isTrue);
+    expect(state.messages.last.text, startsWith('Halo! Saya tetap'));
+    expect(state.error, 'AI sedang offline');
+  });
+}
