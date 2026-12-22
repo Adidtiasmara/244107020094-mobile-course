@@ -33,7 +33,7 @@ dan bahasa Dart.
 | 10 | AI Feature Integration | Dalam pengerjaan | [`10-...`](./10-week-10-ai-feature-integration/) |
 | 11 | Performance Optimization | Dalam pengerjaan | [`11-...`](./11-week-11-performance-optimization/) |
 | 12 | Testing & Quality Assurance | Dalam pengerjaan | [`12-...`](./12-week-12-testing-quality-assurance/) |
-| 13 | CI/CD & Automation | Belum mulai | [`13-...`](./13-week-13-ci-cd-automation/) |
+| 13 | CI/CD & Automation | Dalam pengerjaan | [`13-...`](./13-week-13-ci-cd-automation/) |
 | 14 | Deployment & Monitoring | Belum mulai | [`14-...`](./14-week-14-deployment-monitoring/) |
 | 15 | Secure Mobile Development | Belum mulai | [`15-...`](./15-week-15-secure-mobile-development/) |
 | 16 | Final Project Expo | Belum mulai | [`16-...`](./16-week-16-final-project-expo/) |
@@ -177,6 +177,15 @@ Detail: [`11-.../README.md`](./11-week-11-performance-optimization/README.md)
   lulus, dan integration test berhasil menghasilkan screenshot otomatis.
 
 Detail: [`12-.../README.md`](./12-week-12-testing-quality-assurance/README.md)
+
+### Minggu 13 — CI/CD dan Otomatisasi
+- Aplikasi Week 12 disalin ke folder Week 13 tanpa mengubah sumber Week 12.
+- Workflow GitHub Actions menjalankan format, analyze, coverage test, build APK,
+  build AAB, dan upload artifact `android-builds`.
+- Version project dinaikkan ke `1.1.0+2`; permission workflow dibatasi read-only
+  dan concurrency membatalkan run lama.
+
+Detail: [`13-.../README.md`](./13-week-13-ci-cd-automation/README.md)
 
 ## Cara Menjalankan
 
