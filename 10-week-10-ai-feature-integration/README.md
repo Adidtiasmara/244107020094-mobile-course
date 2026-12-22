@@ -111,6 +111,10 @@ $ flutter test
 Bukti terminal final tersedia di
 [`screenshots/terminal-analyze-format-test.txt`](screenshots/terminal-analyze-format-test.txt).
 
+### Screenshot hasil verifikasi
+
+![Hasil flutter analyze dan flutter test](screenshots/hasil-test.png)
+
 ## Screenshot yang diperlukan
 
 - `ai-chat-empty.jpeg` — halaman Asisten AI sebelum percakapan.
