@@ -70,35 +70,66 @@ ke daftar catatan.
 
 Dijalankan dari folder Week 12:
 
-![Test Result](screenshots/test-result.jpeg)
+```powershell
+flutter pub get
+flutter analyze
+dart format --output=none --set-exit-if-changed .
+flutter test
+flutter test --coverage
+flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart -d <device_id>
+```
 
-Integration driver menyimpan empat screenshot otomatis ke
-`screenshots/automated/`.
+Hasil verifikasi:
+
+```text
+flutter analyze
+No issues found! (ran in 9.7s)
+
+dart format
+Formatted 48 files (0 changed).
+
+flutter test
+00:12 +29: All tests passed!
+
+flutter test --coverage
+00:22 +29: All tests passed!
+
+flutter drive
+00:10 +2: All tests passed!
+```
+
+Bukti terminal lengkap:
+
+```text
+screenshots/terminal-analyze-format-test.txt
+screenshots/integration-test-result.txt
+```
 
 ## 4. Bukti screenshot
 
-### Halaman awal aplikasi
+Screenshot integration dihasilkan otomatis oleh `test_driver/integration_test.dart`.
+Ukuran gambar diperkecil di README agar laporan tetap rapi.
 
-![QA initial](screenshots/automated/qa-initial.png)
+<table>
+  <tr>
+    <td align="center"><strong>Halaman awal</strong><br><br>
+      <img src="screenshots/automated/qa-initial.png" width="220" alt="Halaman awal aplikasi"></td>
+    <td align="center"><strong>Judul kosong</strong><br><br>
+      <img src="screenshots/automated/qa-invalid-title.png" width="220" alt="Validasi judul kosong"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Catatan berhasil ditambahkan</strong><br><br>
+      <img src="screenshots/automated/qa-add-note.png" width="220" alt="Catatan berhasil ditambahkan"></td>
+    <td align="center"><strong>Pencarian catatan</strong><br><br>
+      <img src="screenshots/automated/qa-search-note.png" width="220" alt="Pencarian catatan berhasil"></td>
+  </tr>
+</table>
 
-### Validasi judul kosong
+### Hasil test terminal
 
-![QA invalid title](screenshots/automated/qa-invalid-title.png)
-
-### Catatan berhasil ditambahkan
-
-![QA add note](screenshots/automated/qa-add-note.png)
-
-### Pencarian catatan berhasil
-
-![QA search note](screenshots/automated/qa-search-note.png)
-
-### Hasil terminal test
-
-![Hasil QA terminal](screenshots/test-result.jpeg)
-
-File teks lengkap tersedia di
-[`screenshots/terminal-analyze-format-test.txt`](screenshots/terminal-analyze-format-test.txt).
+<p align="center">
+  <img src="screenshots/test-result.jpeg" width="620" alt="Hasil flutter analyze dan flutter test">
+</p>
 
 ## 5. Temuan QA
 
