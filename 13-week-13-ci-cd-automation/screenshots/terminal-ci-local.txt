@@ -1,0 +1,14 @@
+$ flutter analyze
+No issues found! (ran in 15.0s)
+
+$ dart format --output=none --set-exit-if-changed .
+Formatted 48 files (0 changed) in 0.42 seconds.
+
+$ flutter test
+00:11 +29: All tests passed!
+
+$ flutter build apk --release
+Built build\\app\\outputs\\flutter-apk\\app-release.apk (51.1MB)
+
+$ flutter build appbundle --release
+Built build\\app\\outputs\\bundle\\release\\app-release.aab (50.1MB)
