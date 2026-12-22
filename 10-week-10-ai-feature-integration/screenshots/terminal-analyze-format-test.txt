@@ -1,0 +1,15 @@
+$ flutter analyze
+No issues found! (ran in 7.4s)
+
+$ dart format --output=none --set-exit-if-changed lib test
+Formatted 45 files (0 changed) in 0.17 seconds.
+
+$ flutter test
+00:12 +27: All tests passed!
+
+$ flutter build apk --debug
+Built build\\app\\outputs\\flutter-apk\\app-debug.apk
+
+Catatan: menjalankan `dart format .` setelah folder build dibuat dapat gagal
+karena artefak Gradle memiliki path sementara yang sudah hilang. CI berjalan dari
+checkout bersih tanpa folder build; validasi lokal source menggunakan `lib test`.
