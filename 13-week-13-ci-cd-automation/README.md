@@ -152,5 +152,4 @@ Workflow menampilkan satu warning deprecation Node.js dari GitHub Actions, tetap
 ## Dokumentasi pendukung
 
 - [`docs/ci-cd-report.md`](docs/ci-cd-report.md) — laporan pipeline, versioning, artifact, dan risiko.
-- [`screenshots/daftar-screenshot-manual.md`](screenshots/daftar-screenshot-manual.md) — daftar bukti Actions.
 - [`screenshots/terminal-ci-local.txt`](screenshots/terminal-ci-local.txt) — hasil pemeriksaan lokal.

@@ -67,7 +67,7 @@ aturan bisnis di widget melanggar batas layer yang sudah dibangun pada Minggu 7.
 | Cek API nyata | `contains`, `where`, `toList`, dan API Riverpod yang dipakai tersedia pada dependency project. |
 | `flutter analyze` | 0 issue setelah implementasi final. |
 | Test tambahan | Test case huruf besar/kecil awalnya merah; setelah perbaikan menjadi hijau. Test navigasi juga menemukan query provider yang tertinggal. |
-| Uji manual | Query cocok, query tidak cocok, dan query kosong/spasi memiliki langkah uji di `screenshots/daftar-screenshot-manual.md`. |
+| Uji manual | Query cocok, query tidak cocok, dan query kosong/spasi diuji di HP. Screenshot ada di README. |
 
 ## 4. Bug yang ditemukan dari output awal AI
 

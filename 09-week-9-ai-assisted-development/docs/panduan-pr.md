@@ -86,5 +86,5 @@ dan memastikan folder Minggu 7 tidak berubah. Setelah review selesai, merge deng
 - [x] Refleksi modul ditulis di `docs/ai-log.md`.
 - [x] Gate mesin lokal hijau.
 - [x] Aplikasi Minggu 7 tetap tidak berubah.
-- [ ] Tiga screenshot manual dari aplikasi yang berjalan.
+- [x] Tiga screenshot manual dari aplikasi yang berjalan.
 - [ ] Peer review dan merge PR.

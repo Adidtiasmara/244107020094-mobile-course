@@ -190,4 +190,3 @@ email tester, atau data produksi.
 
 - [`docs/release-report.md`](docs/release-report.md) — catatan kandidat, distribusi, monitoring, dan keputusan.
 - [`docs/monitoring-ai-log.md`](docs/monitoring-ai-log.md) — penggunaan AI pada log yang disamarkan.
-- [`screenshots/daftar-screenshot-manual.md`](screenshots/daftar-screenshot-manual.md) — bukti pipeline dan release.

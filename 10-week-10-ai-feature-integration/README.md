@@ -115,14 +115,28 @@ Bukti terminal final tersedia di
 
 ![Hasil flutter analyze dan flutter test](screenshots/hasil-test.png)
 
-## Screenshot yang diperlukan
+## Screenshot aplikasi
 
-- `ai-chat-empty.jpeg` — halaman Asisten AI sebelum percakapan.
-- `ai-chat-streaming.jpeg` — respons model sedang atau sudah tampil bertahap.
-- `ai-chat-fallback.jpeg` — fallback ketika API key belum diatur atau layanan gagal.
-- `ai-chat-api-key-dialog.jpeg` — dialog API key tanpa menampilkan nilai key.
+Diambil dari aplikasi Week 10 yang berjalan di HP Android.
 
-Jangan menyimpan screenshot yang memperlihatkan API key, token, atau data pribadi.
+<table>
+  <tr>
+    <td align="center" valign="top" width="260"><strong>Halaman awal</strong><br>
+      <img src="screenshots/ai-chat-empty.jpeg" width="220" alt="Halaman Asisten Catatan sebelum percakapan"><br>
+      <sub>Sebelum ada pesan, pengguna diingatkan agar tidak mengirim data pribadi.</sub></td>
+    <td align="center" valign="top" width="260"><strong>Dialog API key</strong><br>
+      <img src="screenshots/ai-chat-api-key-dialog.jpeg" width="220" alt="Dialog Atur API key"><br>
+      <sub>API key dimasukkan lewat dialog. Field masih kosong, jadi tidak ada key yang terlihat.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="260"><strong>Fallback tanpa API key</strong><br>
+      <img src="screenshots/ai-chat-fallback.jpeg" width="220" alt="Pesan fallback saat API key belum diatur"><br>
+      <sub>Tanpa key, aplikasi menjelaskan penyebabnya dan memberi jawaban cadangan.</sub></td>
+    <td align="center" valign="top" width="260"><strong>Jawaban Gemini</strong><br>
+      <img src="screenshots/ai-chat-streaming.jpeg" width="220" alt="Percakapan dengan jawaban Gemini"><br>
+      <sub>Balasan pertama adalah fallback. Setelah key diatur, dua balasan berikutnya berasal dari Gemini.</sub></td>
+  </tr>
+</table>
 
 ## Dokumentasi proses AI
 

@@ -72,10 +72,7 @@ flutter create . --platforms=windows   # hanya jika folder platform belum ada
 flutter run -d windows
 ```
 
-Uji manual tiga query dijelaskan di
-[`screenshots/daftar-screenshot-manual.md`](screenshots/daftar-screenshot-manual.md).
-Screenshot manual harus diambil dari aplikasi yang benar-benar berjalan, bukan
-dibuat sebagai gambar rekaan.
+Hasil uji manual tiga query ada di bagian [Screenshot](#screenshot).
 
 ## Hasil verifikasi lokal
 
@@ -103,17 +100,23 @@ salinan project Minggu 9 pada setiap pull request.
 Bukti red test untuk bug state query ada di
 [`screenshots/terminal-red-test-navigation.txt`](screenshots/terminal-red-test-navigation.txt).
 
-## Batasan bukti manual
+## Screenshot
 
-Tiga skenario manual sudah ditulis, tetapi file PNG baru boleh ditambahkan setelah
-screenshot diambil dari aplikasi yang berjalan:
+Diambil dari aplikasi Week 9 yang berjalan di HP Android.
 
-- query cocok, misalnya `belajar`;
-- query tidak cocok dan empty state;
-- query kosong atau hanya spasi.
-
-Daftar nama file dan langkahnya ada di
-[`screenshots/daftar-screenshot-manual.md`](screenshots/daftar-screenshot-manual.md).
+<table>
+  <tr>
+    <td align="center" valign="top" width="260"><strong>Query cocok</strong><br>
+      <img src="screenshots/search-query-cocok.jpeg" width="220" alt="Hasil pencarian BELAJAR"><br>
+      <sub>Query <code>BELAJAR</code> menemukan dua judul "Belajar", jadi huruf besar/kecil tidak berpengaruh.</sub></td>
+    <td align="center" valign="top" width="260"><strong>Query tidak cocok</strong><br>
+      <img src="screenshots/search-empty-state.jpeg" width="220" alt="Empty state pencarian Memancing"><br>
+      <sub>Query <code>Memancing</code> menampilkan pesan kosong dan tombol <strong>Hapus pencarian</strong>.</sub></td>
+    <td align="center" valign="top" width="260"><strong>Query kosong</strong><br>
+      <img src="screenshots/search-query-kosong.jpeg" width="220" alt="Semua catatan tampil saat pencarian kosong"><br>
+      <sub>Tanpa kata kunci, ketiga catatan tetap tampil.</sub></td>
+  </tr>
+</table>
 
 ## Daftar isi folder
 
@@ -122,4 +125,4 @@ Daftar nama file dan langkahnya ada di
 - `docs/ai-log.md` — prompt, output awal, verifikasi, red test, keputusan, dan refleksi modul.
 - `docs/ai-review-vs-keputusan.md` — tabel temuan AI, bukti, dan keputusan terima/tolak.
 - `docs/panduan-pr.md` — checklist PR Minggu 9.
-- `screenshots/` — bukti gate mesin, red test, dan panduan screenshot manual.
+- `screenshots/` — screenshot uji pencarian, bukti gate mesin, dan red test.

@@ -157,4 +157,3 @@ Ukuran gambar diperkecil di README agar laporan tetap rapi.
 - [`docs/qa-report.md`](docs/qa-report.md) — matriks test, hasil, dan temuan QA.
 - [`integration_test/app_test.dart`](integration_test/app_test.dart) — alur integration.
 - [`test_driver/integration_test.dart`](test_driver/integration_test.dart) — penyimpan screenshot otomatis.
-- [`screenshots/daftar-screenshot-manual.md`](screenshots/daftar-screenshot-manual.md) — daftar bukti.

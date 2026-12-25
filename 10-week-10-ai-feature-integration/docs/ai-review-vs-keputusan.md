@@ -28,5 +28,5 @@ test, dan biaya. Berikan 5 temuan dengan level blocker/saran.
 - [x] Error API memiliki pesan dan fallback.
 - [x] Unit test menggunakan fake repository.
 - [x] Widget test memverifikasi streaming UI dan dialog API key.
-- [ ] Screenshot perangkat selesai diambil.
+- [x] Screenshot perangkat selesai diambil.
 - [x] `flutter analyze` dan `flutter test` final dicatat di README.

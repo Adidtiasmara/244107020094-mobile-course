@@ -52,5 +52,5 @@ Hasil final harus ditulis di README dan disimpan di
 - [x] `docs/ai-log.md` dan review AI tersedia.
 - [x] `flutter analyze` final dicatat.
 - [x] `flutter test` final dicatat.
-- [ ] Screenshot chat kosong, streaming, fallback, dan dialog key diambil.
+- [x] Screenshot chat kosong, streaming, fallback, dan dialog key diambil.
 - [ ] Peer review dan PR.
