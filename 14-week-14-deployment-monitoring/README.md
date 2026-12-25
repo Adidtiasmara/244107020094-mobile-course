@@ -110,13 +110,45 @@ dan event `beta_feedback_sent` sudah terlihat di Analytics DebugView.
 | Artifact salah commit | Kaitkan AAB dengan commit SHA dan workflow run. |
 | Distribusi terlalu luas | Mulai dari internal tester dan perluas hanya setelah triage. |
 
-## 7. Bukti yang perlu diambil
+## 7. Bukti
+
+Diuji di Infinix X6833B (Android 14) dengan APK release yang dipasang lewat USB.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="240"><strong>Aplikasi terpasang di HP uji</strong><br>
+      <img src="screenshots/beta-installation.png" width="220" alt="Aplikasi terpasang di HP uji"><br>
+      <sub>Build release terbuka normal. Daftar masih kosong karena baru dipasang.</sub></td>
+    <td align="center" valign="top" width="240"><strong>Tambah dan cari catatan</strong><br>
+      <img src="screenshots/beta-main-flow.png" width="220" alt="Tambah dan cari catatan"><br>
+      <sub>Catatan uji tersimpan dan ditemukan lewat kata kunci “Week14”.</sub></td>
+    <td align="center" valign="top" width="240"><strong>AI Chat dengan jawaban fallback</strong><br>
+      <img src="screenshots/beta-ai-chat.png" width="220" alt="AI Chat dengan jawaban fallback"><br>
+      <sub>Tanpa API key, aplikasi menjelaskan penyebabnya dan memberi jawaban cadangan.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="240"><strong>Posts dari cache saat offline</strong><br>
+      <img src="screenshots/beta-offline-fallback.png" width="220" alt="Posts dari cache saat offline"><br>
+      <sub>Saat jaringan diputus, muncul pesan gagal dan data tetap tampil dari cache.</sub></td>
+    <td align="center" valign="top" width="240"><strong>Halaman Monitoring dan log uji</strong><br>
+      <img src="screenshots/monitoring-log.png" width="220" alt="Halaman Monitoring dan log uji"><br>
+      <sub>Status Firebase aktif. Event Analytics dan error uji tercatat beserta jamnya.</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <strong>Event <code>beta_feedback_sent</code> di Analytics DebugView</strong><br>
+  <img src="screenshots/analytics-event.png" width="720" alt="Event beta_feedback_sent di Analytics DebugView"><br>
+      <sub>Event dari HP uji diterima Analytics: 7 kali dalam 30 menit terakhir.</sub>
+</p>
+
+Bukti yang masih perlu diambil:
 
 - Workflow release candidate berhasil.
 - Artifact `week14-beta-aab` tersedia.
 - Version `1.1.0+3` terlihat pada source/workflow.
-- Bukti instalasi dan uji pada device beta.
-- Dashboard Crashlytics dan Analytics setelah event dan error uji benar-benar diterima.
+- Bukti distribusi dan pemasangan dari layanan distribusi.
+- Dashboard Crashlytics dengan error uji.
 
 Simpan screenshot di `screenshots/` dan jangan tampilkan secret, keystore, token,
 email tester, atau data produksi.

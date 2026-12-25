@@ -7,8 +7,8 @@
 | Version | `1.1.0+3` |
 | Source project | Week 13 CI/CD |
 | Candidate artifact | `week14-beta-aab/app-release.aab` |
-| Commit SHA | `[isi dari workflow run]` |
-| Workflow URL | `[isi URL GitHub Actions]` |
+| Commit SHA | `461a56a7425db0945a089b01a0ded2535d9feb52` |
+| Workflow URL | [Release Candidate Week 14, run 51829731639](https://github.com/Adidtiasmara/244107020094-mobile-course/actions/runs/51829731639) |
 | Distribution route | `[Play Internal Testing / Firebase App Distribution / belum tersedia]` |
 
 ## Verification
@@ -18,7 +18,7 @@
 | Format | Pass, 54 files, 0 changed | `screenshots/terminal-release-candidate.txt` |
 | Analyze | Pass, no issues | `screenshots/terminal-release-candidate.txt` |
 | Unit/widget test | Pass, 37 tests | `screenshots/terminal-release-candidate.txt` |
-| AAB build | Pass locally (52.1MB); Actions artifact `[isi]` | `screenshots/terminal-release-candidate.txt` |
+| AAB build | Pass locally (52.1MB) and in CI; artifact `week14-beta-aab` (54.3MB, kept until 2027-01-08) | `screenshots/terminal-release-candidate.txt`, [workflow run](https://github.com/Adidtiasmara/244107020094-mobile-course/actions/runs/51829731639) |
 | Install on test device | Pass on Infinix X6833B / Android 14, release APK installed over USB (not through a distribution service) | `screenshots/beta-installation.png` |
 
 ## Beta testing
@@ -33,9 +33,38 @@
 | Infinix X6833B / Android 14 | `1.1.0+3` | Open AI chat | Chat screen appears | Screen appears; without an API key it shows the fallback answer. A real Gemini answer was not tested | pass |
 | Infinix X6833B / Android 14 | `1.1.0+3` | Offline fallback | Friendly fallback appears | Cached posts and a clear message appear; notes stay readable. See finding F1 | pass |
 
-Evidence: `screenshots/beta-main-flow.png`, `screenshots/beta-ai-chat.png`,
-`screenshots/beta-offline-fallback.png`. Tests were run on 2026-12-26 over USB on the
+Tests were run on 2026-12-26 over USB on the
 build with `BETA_TOOLS=true`. Offline was simulated by blocking the network for this app only.
+
+### Screenshots
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="240"><strong>Aplikasi terpasang di HP uji</strong><br>
+      <img src="../screenshots/beta-installation.png" width="220" alt="Aplikasi terpasang di HP uji"><br>
+      <sub>Build release terbuka normal. Daftar masih kosong karena baru dipasang.</sub></td>
+    <td align="center" valign="top" width="240"><strong>Tambah dan cari catatan</strong><br>
+      <img src="../screenshots/beta-main-flow.png" width="220" alt="Tambah dan cari catatan"><br>
+      <sub>Catatan uji tersimpan dan ditemukan lewat kata kunci “Week14”.</sub></td>
+    <td align="center" valign="top" width="240"><strong>AI Chat dengan jawaban fallback</strong><br>
+      <img src="../screenshots/beta-ai-chat.png" width="220" alt="AI Chat dengan jawaban fallback"><br>
+      <sub>Tanpa API key, aplikasi menjelaskan penyebabnya dan memberi jawaban cadangan.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="240"><strong>Posts dari cache saat offline</strong><br>
+      <img src="../screenshots/beta-offline-fallback.png" width="220" alt="Posts dari cache saat offline"><br>
+      <sub>Saat jaringan diputus, muncul pesan gagal dan data tetap tampil dari cache.</sub></td>
+    <td align="center" valign="top" width="240"><strong>Halaman Monitoring dan log uji</strong><br>
+      <img src="../screenshots/monitoring-log.png" width="220" alt="Halaman Monitoring dan log uji"><br>
+      <sub>Status Firebase aktif. Event Analytics dan error uji tercatat beserta jamnya.</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <strong>Event <code>beta_feedback_sent</code> di Analytics DebugView</strong><br>
+  <img src="../screenshots/analytics-event.png" width="720" alt="Event beta_feedback_sent di Analytics DebugView"><br>
+      <sub>Event dari HP uji diterima Analytics: 7 kali dalam 30 menit terakhir.</sub>
+</p>
 
 ## Findings
 
@@ -81,12 +110,10 @@ Data explicitly excluded from telemetry:
 
 Current decision: **hold expansion**.
 
-Reason: the main flows pass on one device, and Crashlytics and Analytics receive data, but
-the candidate has not been distributed to testers and there is no CI run for the
-candidate commit. F1 and F2 are fixed in this candidate.
+Reason: the main flows pass on one device, and Crashlytics and Analytics receive data.
+CI passes for the candidate commit, but the candidate has not been distributed to testers. F1 and F2 are fixed in this candidate.
 
 ## Next steps
 
-1. Commit the candidate and record the commit SHA, workflow URL, and AAB artifact.
-2. Distribute that build to invited testers and record the installation evidence.
-3. Review the decision using tester reports and Crashlytics.
+1. Distribute the candidate build to invited testers and record the installation evidence.
+2. Review the decision using tester reports and Crashlytics.
