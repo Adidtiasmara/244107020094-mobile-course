@@ -16,7 +16,8 @@ Status week 8 masih **menunggu peer review** karena GitHub belum memiliki review
 sejawat pada PR yang sudah di-merge. Check CI sempat gagal di PR #6 dan sudah
 diperbaiki di PR #7. Screenshot aplikasi, hasil gate mesin lokal, dan
 daftar PR sudah tersimpan (lihat bagian [Screenshot](#screenshot)). Bukti yang masih
-kurang dicatat di [`screenshots/daftar-screenshot-tambahan.md`](screenshots/daftar-screenshot-tambahan.md).
+kurang: daftar catatan setelah judul valid disimpan, halaman detail satu PR, dan halaman
+peer review dari teman sekelas.
 
 ## Peta issue dan PR
 
@@ -145,4 +146,4 @@ PR #8 (PR #9 ke `main`) sama-sama menampilkan check CI `✓ 1/1`.
 
 - `docs/review-checklist.md` — audit riwayat commit, asesmen kesiapan tengah semester, checklist peer review.
 - `docs/ai-review-vs-keputusan.md` — prompt, tabel temuan AI vs keputusan + bukti.
-- `screenshots/` — screenshot aplikasi, terminal, daftar PR, dan CI berhasil, plus daftar bukti yang masih kurang.
+- `screenshots/` — screenshot aplikasi, terminal, daftar PR, dan CI berhasil.

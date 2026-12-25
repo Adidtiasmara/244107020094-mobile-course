@@ -171,5 +171,4 @@ baru tanpa bukti bottleneck.
 
 - [`docs/performance-findings.md`](docs/performance-findings.md) — temuan dan alasan optimasi.
 - [`docs/performance-report.md`](docs/performance-report.md) — laporan before/after dan refleksi.
-- [`screenshots/daftar-screenshot-manual.md`](screenshots/daftar-screenshot-manual.md) — prosedur profiling.
 - [`screenshots/terminal-analyze-format-test.txt`](screenshots/terminal-analyze-format-test.txt) — bukti analyze, format, dan test.
