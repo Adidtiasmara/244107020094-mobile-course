@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Berlaku untuk kode Java/Kotlin seperti Firebase. Permintaan dari Dart
+     diperiksa oleh requireSecureBaseUrl di lib/infra/network.dart. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -6,7 +6,7 @@ dan bahasa Dart.
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev/)
 [![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)](https://dart.dev/)
-[![Progress](https://img.shields.io/badge/progres-minggu%201--14%20dari%2016-informational)]()
+[![Progress](https://img.shields.io/badge/progres-minggu%201--15%20dari%2016-informational)]()
 
 ## Identitas
 
@@ -35,7 +35,7 @@ dan bahasa Dart.
 | 12 | Testing & Quality Assurance | Dalam pengerjaan | [`12-...`](./12-week-12-testing-quality-assurance/) |
 | 13 | CI/CD & Automation | Dalam pengerjaan | [`13-...`](./13-week-13-ci-cd-automation/) |
 | 14 | Deployment & Monitoring | Dalam pengerjaan | [`14-...`](./14-week-14-deployment-monitoring/) |
-| 15 | Secure Mobile Development | Belum mulai | [`15-...`](./15-week-15-secure-mobile-development/) |
+| 15 | Secure Mobile Development | Dalam pengerjaan | [`15-...`](./15-week-15-secure-mobile-development/) |
 | 16 | Final Project Expo | Belum mulai | [`16-...`](./16-week-16-final-project-expo/) |
 
 ## Minggu yang Sudah Selesai
@@ -195,6 +195,14 @@ Detail: [`13-.../README.md`](./13-week-13-ci-cd-automation/README.md)
   Crashlytics/Analytics, dan batasan akses layanan.
 
 Detail: [`14-.../README.md`](./14-week-14-deployment-monitoring/README.md)
+
+### Minggu 15 — Secure Mobile Development
+- Aplikasi Week 14 disalin ke folder Week 15 tanpa mengubah project sumber.
+- Security review dengan OWASP Mobile Top 10: 10 temuan, 7 diperbaiki.
+- Hardening pada API key, pesan error, jaringan, backup, izin, dan obfuscation.
+- Threat model, risk register, dan workflow pemeriksaan keamanan.
+
+Detail: [`15-.../README.md`](./15-week-15-secure-mobile-development/README.md)
 
 ## Cara Menjalankan
 
