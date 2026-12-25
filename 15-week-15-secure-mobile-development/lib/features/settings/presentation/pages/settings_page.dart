@@ -59,6 +59,15 @@ class SettingsPage extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.go(AppRoutes.monitoring),
           ),
+          const Divider(height: 1),
+          ListTile(
+            key: const Key('security-tile'),
+            leading: const Icon(Icons.shield_outlined),
+            title: const Text('Keamanan'),
+            subtitle: const Text('Status API key dan uji keamanan'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go(AppRoutes.security),
+          ),
           const Padding(
             padding: EdgeInsets.all(16),
             child: Text(

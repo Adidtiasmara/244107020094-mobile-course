@@ -13,6 +13,10 @@ void logFailure(String operation, Object error) {
   }
 }
 
+/// Ringkasan permintaan tanpa query string, header, atau body.
+String describeRequest(RequestOptions options) =>
+    '${options.method} ${options.uri.host}${options.uri.path}';
+
 /// Log HTTP yang tidak pernah memuat query string, header, atau body.
 class RedactedLogInterceptor extends Interceptor {
   RedactedLogInterceptor(this._write);
@@ -21,17 +25,16 @@ class RedactedLogInterceptor extends Interceptor {
 
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) {
-    _write('${_describe(response.requestOptions)} ${response.statusCode}');
+    _write(
+      '${describeRequest(response.requestOptions)} ${response.statusCode}',
+    );
     handler.next(response);
   }
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
     final status = err.response?.statusCode ?? err.type.name;
-    _write('${_describe(err.requestOptions)} $status');
+    _write('${describeRequest(err.requestOptions)} $status');
     handler.next(err);
   }
-
-  String _describe(RequestOptions options) =>
-      '${options.method} ${options.uri.host}${options.uri.path}';
 }

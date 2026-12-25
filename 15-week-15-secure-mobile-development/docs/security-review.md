@@ -97,7 +97,7 @@ Semua key pada pengujian adalah nilai palsu `FAKE_KEY_FOR_TEST`. Hasil lengkap a
 - **Mitigasi:** `ApiKeyStore` memisahkan simpan, baca, dan hapus. Dialog menampilkan
   **Hapus key** jika ada key, tetapi tidak pernah menampilkan nilainya.
 - **Verifikasi:** setelah dihapus, `hasApiKey` bernilai salah dan tidak ada permintaan yang
-  dikirim. Tombol hapus juga diuji di HP.
+  dikirim. Tombol hapus dan halaman Keamanan juga diuji di HP.
 - **Batas:** menghapus key di HP tidak mencabutnya di Google. Pencabutan dilakukan di Google
   AI Studio.
 

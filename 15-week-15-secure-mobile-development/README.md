@@ -37,6 +37,9 @@ Keputusan rilis: **boleh untuk beta terbatas, belum untuk rilis publik**.
 
 <table>
   <tr>
+    <td align="center" valign="top" width="300"><strong>Halaman Keamanan</strong><br>
+      <img src="screenshots/halaman-keamanan.png" width="260" alt="Halaman Keamanan dengan tiga uji lulus"><br>
+      <sub>Tiga kontrol keamanan diuji langsung di HP pada build release, dan semuanya lulus.</sub></td>
     <td align="center" valign="top" width="300"><strong>API key palsu ditolak</strong><br>
       <img src="screenshots/key-ditolak.png" width="260" alt="Pesan API key ditolak di AI Chat"><br>
       <sub>Aplikasi menjelaskan masalahnya tanpa menampilkan key atau pesan mentah server.</sub></td>
@@ -82,12 +85,26 @@ flutter build apk --release --obfuscate --split-debug-info=build/symbols
 | Pemeriksaan | Hasil |
 |---|---|
 | Analyze | Tanpa masalah |
-| Test | 52 lulus, 15 di antaranya baru |
+| Test | 57 lulus, 20 di antaranya baru |
 | Uji release di Infinix X6833B, Android 14 | Catatan lama tetap ada setelah pembaruan; Posts dan AI Chat berjalan |
 | Demo `run-as` pada build debug | Key hanya terlihat sebagai ciphertext |
 
 Workflow `security-week15.yml` mengulang pemeriksaan ini di setiap pull request, ditambah
 pemindaian secret, laporan dependensi, dan pemeriksaan manifest APK.
+
+### Halaman Keamanan
+
+Pengaturan > **Keamanan** menjalankan kontrol yang sama dengan yang dipakai aplikasi:
+
+| Uji | Yang dibuktikan |
+|---|---|
+| Alamat HTTP ditolak | `requireSecureBaseUrl` menolak `http://` (SEC-003) |
+| Log tidak memuat token | Log hanya berisi metode, host, dan path |
+| Secure storage dapat dihapus | Nilai uji tersimpan, terbaca, lalu benar-benar hilang (SEC-008) |
+
+Uji memakai nilai palsu dan entri terpisah, sehingga API key pengguna tidak dibaca, ditampilkan,
+atau diubah. Halaman ini membuktikan kontrolnya berjalan di perangkat, bukan bahwa aplikasi
+bebas dari celah.
 
 ## 5. Konfigurasi
 

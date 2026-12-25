@@ -4,18 +4,18 @@ import '../../domain/repositories/api_key_store.dart';
 
 /// Menyimpan API key di secure storage (Android Keystore).
 class SecureApiKeyStore implements ApiKeyStore {
-  const SecureApiKeyStore([this._storage = const FlutterSecureStorage()]);
+  const SecureApiKeyStore({this.keyName = 'ai_api_key'});
 
-  static const _keyName = 'ai_api_key';
+  static const _storage = FlutterSecureStorage();
 
-  final FlutterSecureStorage _storage;
-
-  @override
-  Future<void> save(String key) => _storage.write(key: _keyName, value: key);
+  final String keyName;
 
   @override
-  Future<String?> read() => _storage.read(key: _keyName);
+  Future<void> save(String key) => _storage.write(key: keyName, value: key);
 
   @override
-  Future<void> clear() => _storage.delete(key: _keyName);
+  Future<String?> read() => _storage.read(key: keyName);
+
+  @override
+  Future<void> clear() => _storage.delete(key: keyName);
 }

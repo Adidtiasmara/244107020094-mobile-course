@@ -7,6 +7,7 @@ import 'features/monitoring/presentation/pages/monitoring_page.dart';
 import 'features/notes/presentation/pages/note_detail_page.dart';
 import 'features/notes/presentation/pages/notes_page.dart';
 import 'features/posts/presentation/pages/posts_page.dart';
+import 'features/security/presentation/pages/security_page.dart';
 import 'features/settings/presentation/pages/settings_page.dart';
 
 /// Satu sumber kebenaran untuk seluruh path rute aplikasi.
@@ -16,6 +17,7 @@ class AppRoutes {
   static const String home = '/';
   static const String settings = '/settings';
   static const String monitoring = '/monitoring';
+  static const String security = '/security';
   static const String posts = '/posts';
   static const String aiChat = '/ai-chat';
   static const String noteDetailPattern = '/note/:id';
@@ -39,6 +41,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.monitoring,
         builder: (context, state) => const MonitoringPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.security,
+        builder: (context, state) => const SecurityPage(),
       ),
       GoRoute(
         path: AppRoutes.posts,
