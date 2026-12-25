@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "845752222885",
+    "project_id": "clean-notes-adidtiasmara",
+    "storage_bucket": "clean-notes-adidtiasmara.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:845752222885:android:e00c0f428b3cb65841b94c",
+        "android_client_info": {
+          "package_name": "com.adidtiasmara.cleannotes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB6rF9g8IIddoa0NhroMjG66lv6C4t-_MI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

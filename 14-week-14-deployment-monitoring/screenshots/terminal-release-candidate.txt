@@ -1,0 +1,14 @@
+$ flutter analyze --fatal-infos
+No issues found! (ran in 33.0s)
+
+$ dart format --output=none --set-exit-if-changed .
+Formatted 54 files (0 changed)
+
+$ flutter test
+00:15 +37: All tests passed!
+
+$ flutter build appbundle --release
+Built build\app\outputs\bundle\release\app-release.aab (52.1MB)
+
+Release candidate upload is executed by GitHub Actions workflow:
+.github/workflows/release-candidate-week14.yml
