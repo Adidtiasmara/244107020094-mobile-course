@@ -1,0 +1,68 @@
+name: Release Candidate Week 14
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '14-week-14-deployment-monitoring/**'
+      - '.github/workflows/release-candidate-week14.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '14-week-14-deployment-monitoring/**'
+      - '.github/workflows/release-candidate-week14.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release-candidate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 14-week-14-deployment-monitoring
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.6
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze
+        run: flutter analyze --fatal-infos
+
+      - name: Test with coverage
+        run: flutter test --coverage
+
+      # Only the customized Android files are committed: application ID, INTERNET
+      # permission, and Firebase setup. This adds the missing template files and
+      # keeps the existing ones. Signing files stay out of the repository;
+      # production signing belongs in a restricted release job.
+      - name: Generate missing Android files
+        run: flutter create . --platforms=android
+
+      - name: Build beta app bundle
+        run: flutter build appbundle --release
+
+      - name: Upload beta AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: week14-beta-aab
+          path: 14-week-14-deployment-monitoring/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,92 @@
+# Release Report — Minggu 14
+
+## Candidate
+
+| Item | Nilai |
+|---|---|
+| Version | `1.1.0+3` |
+| Source project | Week 13 CI/CD |
+| Candidate artifact | `week14-beta-aab/app-release.aab` |
+| Commit SHA | `[isi dari workflow run]` |
+| Workflow URL | `[isi URL GitHub Actions]` |
+| Distribution route | `[Play Internal Testing / Firebase App Distribution / belum tersedia]` |
+
+## Verification
+
+| Pemeriksaan | Hasil | Bukti |
+|---|---|---|
+| Format | Pass, 54 files, 0 changed | `screenshots/terminal-release-candidate.txt` |
+| Analyze | Pass, no issues | `screenshots/terminal-release-candidate.txt` |
+| Unit/widget test | Pass, 37 tests | `screenshots/terminal-release-candidate.txt` |
+| AAB build | Pass locally (52.1MB); Actions artifact `[isi]` | `screenshots/terminal-release-candidate.txt` |
+| Install on test device | Pass on Infinix X6833B / Android 14, release APK installed over USB (not through a distribution service) | `screenshots/beta-installation.png` |
+
+## Beta testing
+
+| Device/OS | Version | Scenario | Expected | Actual | Result |
+|---|---|---|---|---|---|
+| Infinix X6833B / Android 14 | `1.1.0+3` | Open notes | Notes list appears | Notes page appears with its empty state | pass |
+| Infinix X6833B / Android 14 | `1.1.0+3` | Mark beta feedback | Event is logged with the screen name only | Entry appears in the Monitoring log | pass |
+| Infinix X6833B / Android 14 | `1.1.0+3` | Send non-fatal test error | Report is sent after restart | Entry appears in the Monitoring log; report queued for upload after restart | pass |
+| Infinix X6833B / Android 14 | `1.1.0+3` | Add and search note | Note is saved and searchable | Note saved, found by title, and still there after restart; an empty title is rejected | pass |
+| Infinix X6833B / Android 14 | `1.1.0+3` | Open Posts online | Posts load from the network | Posts load in the release build | pass |
+| Infinix X6833B / Android 14 | `1.1.0+3` | Open AI chat | Chat screen appears | Screen appears; without an API key it shows the fallback answer. A real Gemini answer was not tested | pass |
+| Infinix X6833B / Android 14 | `1.1.0+3` | Offline fallback | Friendly fallback appears | Cached posts and a clear message appear; notes stay readable. See finding F1 | pass |
+
+Evidence: `screenshots/beta-main-flow.png`, `screenshots/beta-ai-chat.png`,
+`screenshots/beta-offline-fallback.png`. Tests were run on 2026-12-26 over USB on the
+build with `BETA_TOOLS=true`. Offline was simulated by blocking the network for this app only.
+
+## Findings
+
+| ID | Finding | Impact | Severity | Status |
+|---|---|---|---|---|
+| F1 | When a refresh failed after posts were loaded from the network, the Posts page showed "Menampilkan cache" and "Dari jaringan" together. `PostsNotifier.refresh()` kept `fromCache: false`. | The data source label was confusing; no data was lost. | Low | Fixed before distribution; covered by `test/posts_performance_test.dart` and retested on the device |
+| F2 | The AI chat banner showed a double period after the API key message. | Cosmetic. | Low | Fixed before distribution; covered by `test/ai_chat_test.dart` and retested on the device |
+
+Steps to reproduce F1: open Posts online, go back, disconnect the network, open Posts again.
+No fatal crash was seen in the device log during these tests.
+
+## Monitoring
+
+Firebase Crashlytics and Analytics are configured for project
+`clean-notes-adidtiasmara`, app `com.adidtiasmara.cleannotes`. Both have
+received test data: a non-fatal error in Crashlytics and `beta_feedback_sent` in Analytics.
+
+Non-sensitive event, sent from the Monitoring page (Settings > Monitoring):
+
+```text
+beta_feedback_sent
+parameters: screen_name
+```
+
+Test on 2026-12-26, read from the device log:
+
+| Signal | Device result | Dashboard result |
+|---|---|---|
+| `beta_feedback_sent`, `screen_name=settings` (first test, before the button moved to the Monitoring page) | Uploaded, server response 204 | Sent before Analytics was enabled; not checked in the dashboard |
+| `beta_feedback_sent`, `screen_name=monitoring` | Uploaded in debug mode, server response 204 | Received in Analytics DebugView: 7 events in 30 minutes (`screenshots/analytics-event.png`) |
+| Non-fatal error `Error uji non-fatal Week 14` | Report queued for upload after app restart | Received by Crashlytics: 2 non-fatal event(s), 1 user, version 1.1.0, source `FirebaseTelemetry.recordTestError` (read through the Firebase CLI) |
+
+Data explicitly excluded from telemetry:
+
+- note contents;
+- API keys and tokens;
+- email addresses;
+- passwords;
+- private URLs;
+- device identifiers that are not needed for triage.
+
+## Decision
+
+Current decision: **hold expansion**.
+
+Reason: the main flows pass on one device, and Crashlytics and Analytics receive data, but
+the candidate has not been distributed to testers and there is no CI run for the
+candidate commit. F1 and F2 are fixed in this candidate.
+
+## Next steps
+
+1. Commit the candidate and record the commit SHA, workflow URL, and AAB artifact.
+2. Distribute that build to invited testers and record the installation evidence.
+3. Review the decision using tester reports and Crashlytics.

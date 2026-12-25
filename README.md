@@ -6,7 +6,7 @@ dan bahasa Dart.
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev/)
 [![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)](https://dart.dev/)
-[![Progress](https://img.shields.io/badge/progres-minggu%201--12%20dari%2016-informational)]()
+[![Progress](https://img.shields.io/badge/progres-minggu%201--14%20dari%2016-informational)]()
 
 ## Identitas
 
@@ -34,7 +34,7 @@ dan bahasa Dart.
 | 11 | Performance Optimization | Dalam pengerjaan | [`11-...`](./11-week-11-performance-optimization/) |
 | 12 | Testing & Quality Assurance | Dalam pengerjaan | [`12-...`](./12-week-12-testing-quality-assurance/) |
 | 13 | CI/CD & Automation | Dalam pengerjaan | [`13-...`](./13-week-13-ci-cd-automation/) |
-| 14 | Deployment & Monitoring | Belum mulai | [`14-...`](./14-week-14-deployment-monitoring/) |
+| 14 | Deployment & Monitoring | Dalam pengerjaan | [`14-...`](./14-week-14-deployment-monitoring/) |
 | 15 | Secure Mobile Development | Belum mulai | [`15-...`](./15-week-15-secure-mobile-development/) |
 | 16 | Final Project Expo | Belum mulai | [`16-...`](./16-week-16-final-project-expo/) |
 
@@ -186,6 +186,15 @@ Detail: [`12-.../README.md`](./12-week-12-testing-quality-assurance/README.md)
   dan concurrency membatalkan run lama.
 
 Detail: [`13-.../README.md`](./13-week-13-ci-cd-automation/README.md)
+
+### Minggu 14 — Deployment dan Monitoring
+- Aplikasi Week 13 disalin ke folder Week 14 tanpa mengubah project sumber.
+- Kandidat beta dinaikkan ke versi `1.1.0+3` dan workflow release candidate
+  membangun AAB serta menyimpan artifact `week14-beta-aab`.
+- Release report mendokumentasikan distribusi, perangkat beta, monitoring,
+  Crashlytics/Analytics, dan batasan akses layanan.
+
+Detail: [`14-.../README.md`](./14-week-14-deployment-monitoring/README.md)
 
 ## Cara Menjalankan
 
