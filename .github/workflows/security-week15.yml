@@ -1,0 +1,85 @@
+name: Security Week 15
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '15-week-15-secure-mobile-development/**'
+      - '.github/workflows/security-week15.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '15-week-15-secure-mobile-development/**'
+      - '.github/workflows/security-week15.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 15-week-15-secure-mobile-development
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # The Firebase client key in these two files is a public app identifier,
+      # not a secret. See docs/security-review.md, SEC-007.
+      - name: Scan for secrets
+        run: |
+          if git grep -nIlE 'AIza[0-9A-Za-z_-]{35}|AQ\.[0-9A-Za-z_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY' -- . \
+            ':!android/app/google-services.json' ':!lib/firebase_options.dart'; then
+            echo '::error::Possible secret found in the files above.'
+            exit 1
+          fi
+          if git ls-files | grep -E '\.(jks|keystore|p12)$|key\.properties$|(^|/)\.env'; then
+            echo '::error::Credential file is tracked.'
+            exit 1
+          fi
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.6
+          cache: true
+
+      - name: Install locked dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Report outdated dependencies
+        run: flutter pub outdated
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze
+        run: flutter analyze --fatal-infos
+
+      - name: Test
+        run: flutter test
+
+      - name: Generate missing Android files
+        run: flutter create . --platforms=android
+
+      - name: Build obfuscated release
+        run: flutter build apk --release --obfuscate --split-debug-info=build/symbols
+
+      - name: Check release manifest
+        run: |
+          aapt2=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          "$aapt2" dump xmltree --file AndroidManifest.xml "$apk" > manifest.txt
+          grep -q 'allowBackup.*=false' manifest.txt
+          grep -q 'usesCleartextTraffic.*=false' manifest.txt
+          if grep -E 'debuggable.*=true|AD_ID|ADSERVICES' manifest.txt; then
+            echo '::error::Release manifest is less strict than expected.'
+            exit 1
+          fi

@@ -1,0 +1,36 @@
+Bukti keamanan Week 15, 26 Desember 2026
+FAKE_KEY_FOR_TEST adalah nilai palsu. Tidak ada kredensial asli di file ini.
+
+=== SEBELUM: probe terhadap kode Week 14 (1.1.0+3) ===
+URL permintaan   : https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse&key=FAKE_KEY_FOR_TEST
+Pesan error AI   : Layanan AI gagal (500): detail internal server
+Pesan error DB   : Gagal menyimpan catatan: Bad state: DatabaseException(disk full) sql 'INSERT INTO notes' args [isi catatan pribadi]
+Base URL HTTP    : diterima, http://api.example.com
+
+adb shell dumpsys package com.adidtiasmara.cleannotes
+  versionCode=3
+  pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+
+Izin pada APK: INTERNET, ACCESS_NETWORK_STATE, WAKE_LOCK,
+  ACCESS_ADSERVICES_ATTRIBUTION, ACCESS_ADSERVICES_AD_ID,
+  BIND_GET_INSTALL_REFERRER_SERVICE
+
+Kemunculan simbol di libapp.so (arm64):
+  GeminiChatRepository 1 | NoteRepositoryImpl 1 | package:week7_clean_notes 40
+
+=== SESUDAH: Week 15 (1.1.1+4) ===
+flutter analyze --fatal-infos : No issues found!
+flutter test                  : +52 All tests passed!
+
+adb shell dumpsys package com.adidtiasmara.cleannotes
+  versionCode=4
+  pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+
+Izin pada APK: INTERNET, ACCESS_NETWORK_STATE, WAKE_LOCK,
+  BIND_GET_INSTALL_REFERRER_SERVICE
+
+Atribut manifest: allowBackup=false, usesCleartextTraffic=false,
+  networkSecurityConfig dan dataExtractionRules terpasang, debuggable tidak ada
+
+Kemunculan simbol di libapp.so (arm64):
+  GeminiChatRepository 0 | NoteRepositoryImpl 0 | package:week7_clean_notes 0
