@@ -152,17 +152,25 @@ versi yang sama kemudian dibagikan lewat Firebase App Distribution.
 </p>
 
 <p align="center">
+  <strong>Workflow Release Candidate Week 14 berhasil</strong><br>
+  <img src="screenshots/release-workflow-success.png" width="720" alt="Workflow Release Candidate Week 14 berstatus Success"><br>
+      <sub>Format, analyze, test, dan build AAB lulus dalam 6 menit 1 detik.</sub>
+</p>
+
+<p align="center">
+  <strong>Artifact AAB kandidat beta</strong><br>
+  <img src="screenshots/release-artifact-aab.png" width="720" alt="Artifact week14-beta-aab di GitHub Actions"><br>
+      <sub>Workflow menyimpan <code>week14-beta-aab</code> (51,8 MB) selama 14 hari.</sub>
+</p>
+
+<p align="center">
   <strong>Event <code>beta_feedback_sent</code> di Analytics DebugView</strong><br>
   <img src="screenshots/analytics-event.png" width="720" alt="Event beta_feedback_sent di Analytics DebugView"><br>
       <sub>Event dari HP uji diterima Analytics: 7 kali dalam 30 menit terakhir.</sub>
 </p>
 
-Bukti yang masih perlu diambil:
-
-- Workflow release candidate berhasil.
-- Artifact `week14-beta-aab` tersedia.
-- Version `1.1.0+3` terlihat pada source/workflow.
-- Dashboard Crashlytics dengan error uji.
+Commit kandidat, link workflow, dan data error uji dari Crashlytics tercatat di
+[`docs/release-report.md`](docs/release-report.md).
 
 Simpan screenshot di `screenshots/` dan jangan tampilkan secret, keystore, token,
 email tester, atau data produksi.

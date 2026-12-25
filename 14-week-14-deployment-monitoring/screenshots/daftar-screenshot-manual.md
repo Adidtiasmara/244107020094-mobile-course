@@ -3,11 +3,10 @@
 Ambil screenshot hanya dari workflow, artifact, device beta, dan dashboard yang benar-
 benar digunakan. Jangan membuat bukti Play Console/Firebase rekaan.
 
-## Wajib dari pipeline
+## Sudah diambil dari pipeline
 
 - `release-workflow-success.png` — workflow Release Candidate Week 14 berhasil.
 - `release-artifact-aab.png` — artifact `week14-beta-aab` tersedia.
-- `release-version-commit.png` — version `1.1.0+3` dan commit candidate.
 
 ## Sudah diambil dari HP uji (dipasang lewat USB)
 
@@ -23,8 +22,9 @@ benar digunakan. Jangan membuat bukti Play Console/Firebase rekaan.
 - `beta-distribution.png` — rilis `1.1.0 (3)` di App Distribution, email disamarkan.
 - `beta-download.png` — tester mengunduh dari undangan di HP, email disamarkan.
 
-## Masih perlu diambil
+## Opsional, belum diambil
 
+- `release-version-commit.png` — version `1.1.0+3` dan commit candidate.
 - `crashlytics-dashboard.png` — issue/event Crashlytics setelah Firebase dikonfigurasi.
 
 Jangan tampilkan API key, token, email tester, keystore, atau data produksi.

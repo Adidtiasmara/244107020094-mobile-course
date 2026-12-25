@@ -18,7 +18,7 @@
 | Format | Pass, 54 files, 0 changed | `screenshots/terminal-release-candidate.txt` |
 | Analyze | Pass, no issues | `screenshots/terminal-release-candidate.txt` |
 | Unit/widget test | Pass, 37 tests | `screenshots/terminal-release-candidate.txt` |
-| AAB build | Pass locally (52.1MB) and in CI; artifact `week14-beta-aab` (54.3MB, kept until 2027-01-08) | `screenshots/terminal-release-candidate.txt`, [workflow run](https://github.com/Adidtiasmara/244107020094-mobile-course/actions/runs/51829731639) |
+| AAB build | Pass locally (52.1MB) and in CI; artifact `week14-beta-aab` (51.8 MB on GitHub, kept until 2027-01-08) | `screenshots/terminal-release-candidate.txt`, `screenshots/release-workflow-success.png`, `screenshots/release-artifact-aab.png`, [workflow run](https://github.com/Adidtiasmara/244107020094-mobile-course/actions/runs/51829731639) |
 | Install from App Distribution | Pass on Infinix X6833B / Android 14; the installed APK has the same SHA-256 as the uploaded one (`5d379701…`) | `screenshots/beta-distribution.png`, `screenshots/beta-download.png` |
 | Install over USB | Pass on Infinix X6833B / Android 14, test build with `BETA_TOOLS=true` | `screenshots/beta-installation.png` |
 
@@ -71,6 +71,18 @@ build with `BETA_TOOLS=true`. Offline was simulated by blocking the network for 
   <strong>Rilis di Firebase App Distribution</strong><br>
   <img src="../screenshots/beta-distribution.png" width="720" alt="Status rilis 1.1.0 (3) di App Distribution"><br>
       <sub>Satu tester diundang, menerima undangan, dan mengunduh aplikasi.</sub>
+</p>
+
+<p align="center">
+  <strong>Workflow Release Candidate Week 14 berhasil</strong><br>
+  <img src="../screenshots/release-workflow-success.png" width="720" alt="Workflow Release Candidate Week 14 berstatus Success"><br>
+      <sub>Format, analyze, test, dan build AAB lulus dalam 6 menit 1 detik.</sub>
+</p>
+
+<p align="center">
+  <strong>Artifact AAB kandidat beta</strong><br>
+  <img src="../screenshots/release-artifact-aab.png" width="720" alt="Artifact week14-beta-aab di GitHub Actions"><br>
+      <sub>Workflow menyimpan <code>week14-beta-aab</code> (51,8 MB) selama 14 hari.</sub>
 </p>
 
 <p align="center">
