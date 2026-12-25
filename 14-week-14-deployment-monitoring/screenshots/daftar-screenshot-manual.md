@@ -20,6 +20,8 @@ benar digunakan. Jangan membuat bukti Play Console/Firebase rekaan.
 ## Sudah diambil dari dashboard
 
 - `analytics-event.png` — event `beta_feedback_sent` terlihat di Analytics DebugView.
+- `beta-distribution.png` — rilis `1.1.0 (3)` di App Distribution, email disamarkan.
+- `beta-download.png` — tester mengunduh dari undangan di HP, email disamarkan.
 
 ## Masih perlu diambil
 

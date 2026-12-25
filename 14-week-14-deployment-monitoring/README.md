@@ -9,7 +9,7 @@
 | Project kandidat beta | `14-week-14-deployment-monitoring/` |
 | Versi | `1.1.0+3` |
 | Candidate workflow | `.github/workflows/release-candidate-week14.yml` |
-| Status | Kandidat beta dan laporan monitoring siap diverifikasi di layanan distribusi |
+| Status | Kandidat beta sudah dibagikan ke satu tester lewat Firebase App Distribution |
 
 ## 1. Ruang lingkup
 
@@ -47,8 +47,8 @@ week14-beta-aab
 ```
 
 AAB ini adalah kandidat untuk internal QA. Artifact belum dianggap rilis produksi
-karena belum memakai signing production dan belum didistribusikan melalui Play
-Console atau Firebase App Distribution.
+karena belum memakai signing production. Yang dibagikan ke tester adalah APK dari
+versi yang sama, lihat bagian 4.
 
 ## 3. Pemeriksaan lokal
 
@@ -77,8 +77,12 @@ Jalur utama yang disiapkan modul:
 6. Bagikan opt-in link hanya kepada tester yang ditentukan.
 
 Jika akses Play Console belum tersedia, alternatifnya adalah Firebase App Distribution
-atau distribusi privat yang disetujui dosen. Bukti distribusi hanya boleh ditambahkan
-setelah benar-benar dilakukan.
+atau distribusi privat yang disetujui dosen.
+
+**Jalur yang dipakai:** Firebase App Distribution. Pada 26 Desember 2026, APK
+`1.1.0 (3)` dibagikan ke satu tester dan dipasang dari undangan. Play Console tidak
+dipakai karena AAB masih ditandatangani dengan debug key. Catatan rilis ada di
+[`docs/release-notes.md`](docs/release-notes.md).
 
 ## 5. Monitoring dan telemetry
 
@@ -112,7 +116,9 @@ dan event `beta_feedback_sent` sudah terlihat di Analytics DebugView.
 
 ## 7. Bukti
 
-Diuji di Infinix X6833B (Android 14) dengan APK release yang dipasang lewat USB.
+Diuji di Infinix X6833B (Android 14) dengan APK release.
+Lima screenshot aplikasi pertama diambil dari build uji yang dipasang lewat USB;
+versi yang sama kemudian dibagikan lewat Firebase App Distribution.
 
 <table>
   <tr>
@@ -133,8 +139,17 @@ Diuji di Infinix X6833B (Android 14) dengan APK release yang dipasang lewat USB.
     <td align="center" valign="top" width="240"><strong>Halaman Monitoring dan log uji</strong><br>
       <img src="screenshots/monitoring-log.png" width="220" alt="Halaman Monitoring dan log uji"><br>
       <sub>Status Firebase aktif. Event Analytics dan error uji tercatat beserta jamnya.</sub></td>
+    <td align="center" valign="top" width="240"><strong>Unduh dari App Distribution</strong><br>
+      <img src="screenshots/beta-download.png" width="220" alt="Halaman unduh App Distribution di HP"><br>
+      <sub>Tester membuka undangan di HP dan mengunduh versi 1.1.0 (3).</sub></td>
   </tr>
 </table>
+
+<p align="center">
+  <strong>Rilis di Firebase App Distribution</strong><br>
+  <img src="screenshots/beta-distribution.png" width="720" alt="Status rilis 1.1.0 (3) di App Distribution"><br>
+      <sub>Satu tester diundang, menerima undangan, dan mengunduh aplikasi.</sub>
+</p>
 
 <p align="center">
   <strong>Event <code>beta_feedback_sent</code> di Analytics DebugView</strong><br>
@@ -147,7 +162,6 @@ Bukti yang masih perlu diambil:
 - Workflow release candidate berhasil.
 - Artifact `week14-beta-aab` tersedia.
 - Version `1.1.0+3` terlihat pada source/workflow.
-- Bukti distribusi dan pemasangan dari layanan distribusi.
 - Dashboard Crashlytics dengan error uji.
 
 Simpan screenshot di `screenshots/` dan jangan tampilkan secret, keystore, token,

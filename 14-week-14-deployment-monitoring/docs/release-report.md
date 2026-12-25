@@ -9,7 +9,7 @@
 | Candidate artifact | `week14-beta-aab/app-release.aab` |
 | Commit SHA | `461a56a7425db0945a089b01a0ded2535d9feb52` |
 | Workflow URL | [Release Candidate Week 14, run 51829731639](https://github.com/Adidtiasmara/244107020094-mobile-course/actions/runs/51829731639) |
-| Distribution route | `[Play Internal Testing / Firebase App Distribution / belum tersedia]` |
+| Distribution route | Firebase App Distribution, 1 tester, 2026-12-26 |
 
 ## Verification
 
@@ -19,7 +19,8 @@
 | Analyze | Pass, no issues | `screenshots/terminal-release-candidate.txt` |
 | Unit/widget test | Pass, 37 tests | `screenshots/terminal-release-candidate.txt` |
 | AAB build | Pass locally (52.1MB) and in CI; artifact `week14-beta-aab` (54.3MB, kept until 2027-01-08) | `screenshots/terminal-release-candidate.txt`, [workflow run](https://github.com/Adidtiasmara/244107020094-mobile-course/actions/runs/51829731639) |
-| Install on test device | Pass on Infinix X6833B / Android 14, release APK installed over USB (not through a distribution service) | `screenshots/beta-installation.png` |
+| Install from App Distribution | Pass on Infinix X6833B / Android 14; the installed APK has the same SHA-256 as the uploaded one (`5d379701…`) | `screenshots/beta-distribution.png`, `screenshots/beta-download.png` |
+| Install over USB | Pass on Infinix X6833B / Android 14, test build with `BETA_TOOLS=true` | `screenshots/beta-installation.png` |
 
 ## Beta testing
 
@@ -33,7 +34,10 @@
 | Infinix X6833B / Android 14 | `1.1.0+3` | Open AI chat | Chat screen appears | Screen appears; without an API key it shows the fallback answer. A real Gemini answer was not tested | pass |
 | Infinix X6833B / Android 14 | `1.1.0+3` | Offline fallback | Friendly fallback appears | Cached posts and a clear message appear; notes stay readable. See finding F1 | pass |
 
-Tests were run on 2026-12-26 over USB on the
+The build from App Distribution was also opened on the same device: Firebase is active,
+`beta_feedback_sent` was logged at 01:55, and the test error button is hidden as intended.
+
+The tests in the table were run on 2026-12-26 over USB on the
 build with `BETA_TOOLS=true`. Offline was simulated by blocking the network for this app only.
 
 ### Screenshots
@@ -57,8 +61,17 @@ build with `BETA_TOOLS=true`. Offline was simulated by blocking the network for 
     <td align="center" valign="top" width="240"><strong>Halaman Monitoring dan log uji</strong><br>
       <img src="../screenshots/monitoring-log.png" width="220" alt="Halaman Monitoring dan log uji"><br>
       <sub>Status Firebase aktif. Event Analytics dan error uji tercatat beserta jamnya.</sub></td>
+    <td align="center" valign="top" width="240"><strong>Unduh dari App Distribution</strong><br>
+      <img src="../screenshots/beta-download.png" width="220" alt="Halaman unduh App Distribution di HP"><br>
+      <sub>Tester membuka undangan di HP dan mengunduh versi 1.1.0 (3).</sub></td>
   </tr>
 </table>
+
+<p align="center">
+  <strong>Rilis di Firebase App Distribution</strong><br>
+  <img src="../screenshots/beta-distribution.png" width="720" alt="Status rilis 1.1.0 (3) di App Distribution"><br>
+      <sub>Satu tester diundang, menerima undangan, dan mengunduh aplikasi.</sub>
+</p>
 
 <p align="center">
   <strong>Event <code>beta_feedback_sent</code> di Analytics DebugView</strong><br>
@@ -111,9 +124,11 @@ Data explicitly excluded from telemetry:
 Current decision: **hold expansion**.
 
 Reason: the main flows pass on one device, and Crashlytics and Analytics receive data.
-CI passes for the candidate commit, but the candidate has not been distributed to testers. F1 and F2 are fixed in this candidate.
+CI passes for the candidate commit, and the build was installed from App Distribution. The
+only tester so far is the developer, on one device, so there is no independent feedback yet.
+F1 and F2 are fixed in this candidate.
 
 ## Next steps
 
-1. Distribute the candidate build to invited testers and record the installation evidence.
+1. Invite testers other than the developer, on other devices, and record their feedback.
 2. Review the decision using tester reports and Crashlytics.
